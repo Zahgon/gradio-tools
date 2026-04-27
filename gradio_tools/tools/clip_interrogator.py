@@ -24,12 +24,10 @@ class ClipInterrogatorTool(GradioTool):
         super().__init__(name, description, src, hf_token, duplicate)
 
     def create_job(self, query: str) -> Job:
-        return self.client.submit(
-            query, "ViT-L (best for Stable Diffusion 1.*)", "best", fn_index=3
-        )
+        pass
 
     def postprocess(self, output: str) -> str:
-        return output
+        pass
 
     def _block_input(self, gr) -> List["gr.components.Component"]:
-        return [gr.Image()]
+        pass

@@ -43,11 +43,7 @@ class GradioTool:
 
     @staticmethod
     def _is_space(src: str) -> bool:
-        try:
-            huggingface_hub.get_space_runtime(src)
-            return True
-        except huggingface_hub.hf_api.RepositoryNotFoundError:
-            return False
+        pass
 
     @abstractmethod
     def create_job(self, query: str) -> Job:
@@ -58,69 +54,29 @@ class GradioTool:
         pass
 
     def run(self, query: str):
-        job = self.create_job(query)
-        while not job.done():
-            status = job.status()
-            print(f"\nJob Status: {str(status.code)} eta: {status.eta}")
-            time.sleep(30)
-        try:
-            output = self.postprocess(job.result())
-        except QueueError:
-            output = "QUEUE_FULL"
-        return output
+        pass
 
     # Optional gradio functionalities
     def _block_input(self, gr) -> List["gr.components.Component"]:
-        return [gr.Textbox()]
+        pass
 
     def _block_output(self, gr) -> List["gr.components.Component"]:
-        return [gr.Textbox()]
+        pass
 
     def block_input(self) -> List["gr.components.Component"]:
-        try:
-            import gradio as gr
-
-            GRADIO_INSTALLED = True
-        except (ModuleNotFoundError, ImportError):
-            GRADIO_INSTALLED = False
-        if not GRADIO_INSTALLED:
-            raise ModuleNotFoundError("gradio must be installed to call block_input")
-        else:
-            return self._block_input(gr)
+        pass
 
     def block_output(self) -> List["gr.components.Component"]:
-        try:
-            import gradio as gr
-
-            GRADIO_INSTALLED = True
-        except (ModuleNotFoundError, ImportError):
-            GRADIO_INSTALLED = False
-        if not GRADIO_INSTALLED:
-            raise ModuleNotFoundError("gradio must be installed to call block_output")
-        else:
-            return self._block_output(gr)
+        pass
 
     def block(self):
         """Get the gradio Blocks of this tool for visualization."""
-        try:
-            import gradio as gr
-        except (ModuleNotFoundError, ImportError):
-            raise ModuleNotFoundError("gradio must be installed to call block")
-        if not self._block:
-            self._block = gr.load(name=self.src, src="spaces")
-        return self._block
+        pass
 
     # Optional langchain functionalities
     @property
     def langchain(self) -> "langchain.agents.Tool":  # type: ignore
-        if not LANGCHAIN_INSTALLED:
-            raise ModuleNotFoundError(
-                "langchain must be installed to access langchain tool"
-            )
-
-        return lc.agents.Tool(  # type: ignore
-            name=self.name, func=self.run, description=self.description
-        )
+        pass
 
     def __repr__(self) -> str:
         return f"GradioTool(name={self.name}, src={self.src})"

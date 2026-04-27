@@ -25,10 +25,10 @@ class TextToVideoTool(GradioTool):
         super().__init__(name, description, src, hf_token, duplicate)
 
     def create_job(self, query: str) -> Job:
-        return self.client.submit(query, -1, 16, 25, fn_index=1)
+        pass
 
     def postprocess(self, output: str) -> str:
-        return output
+        pass
 
     def _block_output(self, gr) -> List["gr.components.Component"]:
-        return [gr.Video()]
+        pass

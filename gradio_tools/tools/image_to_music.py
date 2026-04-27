@@ -24,15 +24,13 @@ class ImageToMusicTool(GradioTool):
         super().__init__(name, description, src, hf_token, duplicate)
 
     def create_job(self, query: str) -> Job:
-        return self.client.submit(
-            query.strip("'"), 15, "medium", "loop", None, fn_index=0
-        )
+        pass
 
     def postprocess(self, output: Union[Tuple[Any], Any]) -> str:
-        return output[1]  # type: ignore
+        pass
 
     def _block_input(self, gr) -> List["gr.components.Component"]:
-        return [gr.Image()]
+        pass
 
     def _block_output(self, gr) -> List["gr.components.Component"]:
-        return [gr.Audio()]
+        pass

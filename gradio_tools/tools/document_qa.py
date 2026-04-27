@@ -23,11 +23,10 @@ class DocQueryDocumentAnsweringTool(GradioTool):
         super().__init__(name, description, src, hf_token, duplicate)
 
     def create_job(self, query: str) -> Job:
-        img, question = query.split("|")
-        return self.client.submit(img.strip(), question.strip(), api_name="/predict")
+        pass
 
     def postprocess(self, output: str) -> str:
-        return output
+        pass
 
     def _block_input(self, gr) -> List["gr.components.Component"]:
-        return [gr.Image(), gr.Textbox()]
+        pass

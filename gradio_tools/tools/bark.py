@@ -62,26 +62,13 @@ class BarkTextToSpeechTool(GradioTool):
         super().__init__(name, description, src, hf_token, duplicate)
 
     def create_job(self, query: str) -> Job:
-        try:
-            text, speaker = (
-                query[: query.rindex("|")],
-                query[(query.rindex("|") + 1) :].strip(),
-            )
-        except ValueError:
-            text, speaker = query, "Unconditional"
-        if speaker in VOICES:
-            pass
-        elif speaker in SUPPORTED_LANGS:
-            speaker = f"Speaker 0 ({SUPPORTED_LANGS[speaker]})"
-        else:
-            speaker = "Unconditional"
-        return self.client.submit(text, speaker, fn_index=3)
+        pass
 
     def postprocess(self, output: str) -> str:
-        return output
+        pass
 
     def _block_input(self, gr) -> List["gr.components.Component"]:
-        return [gr.Textbox()]
+        pass
 
     def _block_output(self, gr) -> List["gr.components.Component"]:
-        return [gr.Audio()]
+        pass
